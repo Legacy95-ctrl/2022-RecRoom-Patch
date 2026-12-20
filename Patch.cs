@@ -75,7 +75,9 @@ namespace _2022RecRoomPatch
 
     public static class Patches
     {
-        private const string PUN_ID = "REPLACEMEWITHPUNPHOTONID;
+        private const string REALTIME_ID = "REPLACEMEWITHREALTIMEPHOTONID;
+            
+        private const string VOICE_ID = "REPLACEMEWITHVOICEPHOTONID;    
 
         public static bool EAC_Prefix(string FKJANDFEMBG, ref string __result)
         {
@@ -124,8 +126,8 @@ namespace _2022RecRoomPatch
             var asClass = il2cpp_object_get_class(appSettingsPtr);
 
             // Set fields using il2cpp_field_set_value
-            SetField(asClass, appSettingsPtr, "AppIdRealtime", PUN_ID);
-            SetField(asClass, appSettingsPtr, "AppIdVoice", PUN_ID);
+            SetField(asClass, appSettingsPtr, "AppIdRealtime", REALTIME_ID);
+            SetField(asClass, appSettingsPtr, "AppIdVoice", VOICE_ID);
             SetField(asClass, appSettingsPtr, "AppVersion", "20221209");
             SetField(asClass, appSettingsPtr, "FixedRegion", "us");
 

@@ -1,72 +1,71 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!-- Project Configuration -->
     <TargetFramework>net6.0</TargetFramework>
     <AssemblyName>2022RecRoomPatch</AssemblyName>
     <RootNamespace>_2022RecRoomPatch</RootNamespace>
     <LangVersion>latest</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-
-    <!-- Set your game directory once here -->
-    <GameDir>C:\Path\to\2022RecRoom</GameDir>
-    <MelonNet6Dir>$(GameDir)\MelonLoader\net6</MelonNet6Dir>
-    <Il2CppDir>$(GameDir)\MelonLoader\Il2CppAssemblies</Il2CppDir>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <NoWarn>$(NoWarn);MSB3246</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="**\*.cs" />
+    <Compile Include="**\*.cs" Exclude="obj\**\*.cs;bin\**\*.cs" />
   </ItemGroup>
 
-  <!-- MelonLoader & Harmony References -->
+  <ItemGroup>
+    <Reference Include="C:\Program Files\dotnet\shared\Microsoft.NETCore.App\6.0.36\*.dll">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
   <ItemGroup>
     <Reference Include="MelonLoader">
-      <HintPath>$(MelonNet6Dir)\MelonLoader.dll</HintPath>
+      <HintPath>C:\Users\PC\Desktop\2022\MelonLoader\net6\MelonLoader.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="0Harmony">
-      <HintPath>$(MelonNet6Dir)\0Harmony.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="Il2CppInterop.Runtime">
-      <HintPath>$(MelonNet6Dir)\Il2CppInterop.Runtime.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-  </ItemGroup>
-
-  <!-- Game & Unity IL2CPP References -->
-  <ItemGroup>
-    <Reference Include="Assembly-CSharp">
-      <HintPath>$(Il2CppDir)\Assembly-CSharp.dll</HintPath>
+      <HintPath>C:\Users\PC\Desktop\2022\MelonLoader\net6\0Harmony.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="Il2Cppmscorlib">
-      <HintPath>$(Il2CppDir)\Il2Cppmscorlib.dll</HintPath>
+      <HintPath>C:\Users\PC\Desktop\2022\MelonLoader\Il2CppAssemblies\Il2Cppmscorlib.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="Il2CppPhotonRealtime">
-      <HintPath>$(Il2CppDir)\Il2CppPhotonRealtime.dll</HintPath>
+      <HintPath>C:\Users\PC\Desktop\2022\MelonLoader\Il2CppAssemblies\Il2CppPhotonRealtime.dll</HintPath>
       <Private>false</Private>
     </Reference>
-    <Reference Include="Il2CppPhotonUnityNetworking">
-      <HintPath>$(Il2CppDir)\Il2CppPhotonUnityNetworking.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="Il2CppRecNet.Runtime">
-      <HintPath>$(Il2CppDir)\Il2CppRecNet.Runtime.dll</HintPath>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>C:\Users\PC\Desktop\2022\MelonLoader\Il2CppAssemblies\Assembly-CSharp.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="Il2CppRecRoom.Rranticheat.Runtime">
-      <HintPath>$(Il2CppDir)\Il2CppRecRoom.Rranticheat.Runtime.dll</HintPath>
+      <HintPath>C:\Users\PC\Desktop\2022\MelonLoader\Il2CppAssemblies\Il2CppRecRoom.Rranticheat.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppRecNet.Runtime">
+      <HintPath>C:\Users\PC\Desktop\2022\MelonLoader\Il2CppAssemblies\Il2CppRecNet.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppPhotonUnityNetworking">
+      <HintPath>C:\Users\PC\Desktop\2022\MelonLoader\Il2CppAssemblies\Il2CppPhotonUnityNetworking.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine">
-      <HintPath>$(Il2CppDir)\UnityEngine.dll</HintPath>
+      <HintPath>C:\Users\PC\Desktop\2022\MelonLoader\Il2CppAssemblies\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppInterop.Runtime">
+      <HintPath>C:\Users\PC\Desktop\2022\MelonLoader\net6\Il2CppInterop.Runtime.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
-      <HintPath>$(Il2CppDir)\UnityEngine.CoreModule.dll</HintPath>
+      <HintPath>C:\Users\PC\Desktop\2022\MelonLoader\Il2CppAssemblies\UnityEngine.CoreModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>

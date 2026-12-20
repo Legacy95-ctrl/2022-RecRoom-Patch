@@ -75,9 +75,9 @@ namespace _2022RecRoomPatch
 
     public static class Patches
     {
-        private const string REALTIME_ID = "REPLACEMEWITHREALTIMEPHOTONID;
-            
-        private const string VOICE_ID = "REPLACEMEWITHVOICEPHOTONID;    
+        private const string REALTIME_ID = "0e939dc2-6b82-4486-83d5-01e163d1525a";
+
+        private const string VOICE_ID = "4bec04b4-a6b5-4444-9690-4d2f823e2a74";
 
         public static bool EAC_Prefix(string FKJANDFEMBG, ref string __result)
         {
@@ -129,7 +129,7 @@ namespace _2022RecRoomPatch
             SetField(asClass, appSettingsPtr, "AppIdRealtime", REALTIME_ID);
             SetField(asClass, appSettingsPtr, "AppIdVoice", VOICE_ID);
             SetField(asClass, appSettingsPtr, "AppVersion", "20221209");
-            SetField(asClass, appSettingsPtr, "FixedRegion", "us");
+            SetField(asClass, appSettingsPtr, "FixedRegion", "eu");
 
             MelonLogger.Msg("  [OK] Photon IDs set!");
         }
